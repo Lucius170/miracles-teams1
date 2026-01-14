@@ -1,0 +1,215 @@
+/* RESET ET BASE */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(
+    135deg,
+    #1e3c72,
+    #6a0572,
+    #800020
+  );
+  color: white;
+  overflow-x: hidden;
+  padding-top: 70px; /* espace pour navbar fixe */
+}
+
+/* NAVBAR AVEC LOGO */
+.navbar {
+  width: 100%;
+  background: rgba(0,0,0,0.5);
+  padding: 10px 20px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.navbar .logo img {
+  height: 50px;
+  transition: transform 0.3s, filter 0.3s;
+}
+
+.navbar .logo img:hover {
+  transform: scale(1.1);
+  filter: drop-shadow(0 0 10px #ffd700);
+}
+
+.navbar ul {
+  display: flex;
+  list-style: none;
+  gap: 30px;
+}
+
+.navbar ul li a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 1rem;
+  transition: color 0.3s, text-shadow 0.3s;
+}
+
+.navbar ul li a:hover {
+  color: #ffd700;
+  text-shadow: 0 0 8px #ffd700;
+}
+
+/* HERO / HEADER */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  text-align: center;
+  padding: 80px 20px 40px;
+}
+
+.hero h1 {
+  font-size: 2.5rem;
+  margin-bottom: 15px;
+  letter-spacing: 2px;
+}
+
+.subtitle {
+  font-size: 1.1rem;
+  line-height: 1.5;
+  margin-bottom: 15px;
+  max-width: 500px;
+}
+
+.verse {
+  font-style: italic;
+  opacity: 0.9;
+  margin-bottom: 20px;
+}
+
+.verse span {
+  display: block;
+  margin-top: 5px;
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+
+.verse-bottom {
+  margin-top: 20px;
+  font-style: italic;
+  font-size: 0.9rem;
+  color: white;
+}
+
+.verse-bottom span {
+  display: block;
+  margin-top: 5px;
+  font-size: 0.85rem;
+  opacity: 0.8;
+}
+
+.reassurance {
+  margin: 20px 0;
+  font-size: 0.95rem;
+  text-align: center;
+}
+
+.reassurance p {
+  margin-bottom: 5px;
+}
+
+/* FORMULAIRE */
+.message-form {
+  width: 100%;
+  max-width: 500px;
+  text-align: left;
+  margin-bottom: 30px;
+}
+
+.message-form label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold;
+  color: white;
+}
+
+.message-form select,
+.message-form textarea {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 15px;
+  border-radius: 5px;
+  border: none;
+  font-size: 1rem;
+  resize: vertical;
+}
+
+.message-form button {
+  width: 100%;
+  padding: 12px;
+  background: #6a0572;
+  color: white;
+  border: none;
+  border-radius: 25px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.message-form button:hover {
+  background: #800020;
+}
+
+/* MESSAGE DE CONFIRMATION */
+#confirmation {
+  display: none;
+  text-align: center;
+  margin-bottom: 20px;
+  padding: 15px;
+  background-color: rgba(138, 43, 226, 0.85);
+  color: white;
+  font-weight: bold;
+  border-radius: 10px;
+  opacity: 0;
+  transition: opacity 0.5s ease-in-out;
+}
+
+#confirmation.show {
+  display: block;
+  opacity: 1;
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+  .hero h1 {
+    font-size: 2rem;
+  }
+
+  .subtitle {
+    font-size: 1rem;
+  }
+
+  .navbar {
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .navbar ul {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .navbar .logo img {
+    height: 40px;
+  }
+
+  .message-form button {
+    font-size: 0.95rem;
+  }
+}

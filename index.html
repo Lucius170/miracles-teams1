@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>MIRACLE TEAMS</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- NAVBAR AVEC LOGO -->
+<nav class="navbar">
+  <div class="logo">
+    <img src="images/logo.png" alt="MIRACLE TEAMS Logo">
+  </div>
+  <ul>
+    <li><a href="index.html">Accueil</a></li>
+    <li><a href="about.html">À propos</a></li>
+    <li><a href="rules.html">Règles</a></li>
+  </ul>
+</nav>
+
+<header class="hero">
+  <h1>MIRACLE TEAMS</h1>
+  <p class="subtitle">
+    Un espace sûr pour partager ton témoignage<br>
+    ou poser une question en toute confidentialité.
+  </p>
+
+  <p class="verse">
+    « Confie-toi à l’Éternel de tout ton cœur… »<br>
+    <span>Proverbes 3:5</span>
+  </p>
+
+  <div class="reassurance">
+    <p>✔️ Aucun nom demandé</p>
+    <p>✔️ Aucune inscription</p>
+    <p>✔️ Message lu uniquement par l’équipe MIRACLE TEAMS</p>
+  </div>
+
+  <form class="message-form" action="https://formspree.io/f/maqqyzdv" method="POST">
+    <label for="type">Type de message</label>
+    <select id="type" name="type" required>
+      <option value="">-- Choisir --</option>
+      <option value="temoignage">Témoignage</option>
+      <option value="question">Question</option>
+    </select>
+
+    <label for="message">Ton message</label>
+    <textarea id="message" name="message" rows="6" placeholder="Écris librement ici..." required></textarea>
+
+    <input type="hidden" name="_subject" value="Nouveau message MIRACLE TEAMS">
+    <input type="hidden" name="_captcha" value="false">
+
+    <button type="submit">Envoyer en toute confidentialité</button>
+  </form>
+
+  <div id="confirmation">Merci, ton message a été envoyé avec succès ! 🙏</div>
+
+  <p class="verse-bottom">
+    « L’Éternel est proche de ceux qui ont le cœur brisé »  
+    <span>Psaume 34:18</span>
+  </p>
+</header>
+
+<script>
+  const form = document.querySelector('.message-form');
+  const confirmation = document.getElementById('confirmation');
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const type = document.getElementById('type').value;
+    const message = document.getElementById('message').value;
+
+    if (!type || !message) return alert('Veuillez remplir tous les champs.');
+
+    try {
+      const res = await fetch('https://formspree.io/f/maqqyzdv', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({ type, message })
+      });
+
+      if (res.ok) {
+        confirmation.classList.add('show');
+        setTimeout(() => {
+          confirmation.classList.remove('show');
+        }, 5000);
+        form.reset();
+      } else {
+        alert('Erreur lors de l\'envoi, réessaie plus tard.');
+      }
+    } catch (err) {
+      alert('Impossible de se connecter au serveur Formspree');
+      console.error(err);
+    }
+  });
+</script>
+
+</body>
+</html>
